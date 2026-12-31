@@ -588,22 +588,22 @@
       }
     }
 
-    function cleanTTS(text, lang) {
+function cleanTTS(text, lang) {
       const raw = String(text || '').trim();
       if (!raw) return '';
       if (lang.startsWith('en')) {
-        return raw.replace(/\[[^\]]*\]/g, ' ').replace(/\/[^/]+\//g, ' ').replace(/\s+/g, ' ').trim();
+        return raw
+          .replace(/\[[^\]]*\]/g, ' ')
+          .replace(/\([^)]*\)/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
       }
       return raw;
     }
 
     function speakText(text, lang = 'en-US', rate = 0.9, onDone) {
-      if (!('speechSynthesis' in window)) {
-        if (onDone) onDone();
-        return;
-      }
       const spoken = cleanTTS(text, lang);
-      if (!spoken) {
+      if (!spoken || !('speechSynthesis' in window)) {
         if (onDone) onDone();
         return;
       }
@@ -619,35 +619,23 @@
 
       const guard = setTimeout(finish, 4500);
 
-      const runUtterance = () => {
-        const utter = new SpeechSynthesisUtterance(spoken);
-        utter.lang = lang;
-        utter.rate = rate;
-
-        const voices = (synth.getVoices && synth.getVoices().length ? synth.getVoices() : cachedVoices) || [];
-        const prefix = lang.slice(0, 2).toLowerCase();
-        const voice =
-          voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(prefix) && v.localService) ||
-          voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(prefix)) ||
-          null;
-        if (voice) utter.voice = voice;
-
-        utter.onend = finish;
-        utter.onerror = finish;
-
-        try {
-          if (synth.paused) synth.resume();
-          synth.speak(utter);
-        } catch {
-          finish();
-        }
-      };
-
       try {
         synth.cancel();
       } catch {}
 
-      setTimeout(runUtterance, 120);
+      setTimeout(() => {
+        try {
+          if (synth.paused) synth.resume();
+          const utter = new SpeechSynthesisUtterance(spoken);
+          utter.lang = lang;
+          utter.rate = rate;
+          utter.onend = finish;
+          utter.onerror = finish;
+          synth.speak(utter);
+        } catch {
+          finish();
+        }
+      }, 150);
     }
 
     function speakEN(text, onDone) {
