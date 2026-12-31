@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#3182ce" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="영어 보카 마스터" />
   <title>영어 보카 마스터</title>
   <style>
     :root {
@@ -513,10 +516,10 @@
       sets: initialData.sets,
       reviewWords: initialData.reviewWords,
       sheetUrl: initialData.sheetUrl,
-      view: 'menu', // 'menu' | 'study' | 'quiz' | 'sets'
+      view: 'menu',
       selectedSet: Object.keys(initialData.sets)[0] || 'Day 01',
       showAddPanel: false,
-      addTab: 'sheet', // 'sheet' | 'single' | 'paste'
+      addTab: 'sheet',
       isSyncing: false,
       singleSet: Object.keys(initialData.sets)[0] || 'Day 01',
       singleWord: '',
@@ -547,6 +550,15 @@
     };
 
     let autoplayTimer = null;
+    let cachedVoices = [];
+
+    if ('speechSynthesis' in window) {
+      const refreshVoices = () => {
+        cachedVoices = window.speechSynthesis.getVoices() || [];
+      };
+      refreshVoices();
+      window.speechSynthesis.onvoiceschanged = refreshVoices;
+    }
 
     function saveData() {
       try {
@@ -570,8 +582,19 @@
         autoplayTimer = null;
       }
       if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
+        try {
+          window.speechSynthesis.cancel();
+        } catch {}
       }
+    }
+
+    function cleanTTS(text, lang) {
+      const raw = String(text || '').trim();
+      if (!raw) return '';
+      if (lang.startsWith('en')) {
+        return raw.replace(/\[[^\]]*\]/g, ' ').replace(/\/[^/]+\//g, ' ').replace(/\s+/g, ' ').trim();
+      }
+      return raw;
     }
 
     function speakText(text, lang = 'en-US', rate = 0.9, onDone) {
@@ -579,13 +602,52 @@
         if (onDone) onDone();
         return;
       }
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = lang;
-      utter.rate = rate;
-      utter.onend = () => onDone && onDone();
-      utter.onerror = () => onDone && onDone();
-      window.speechSynthesis.speak(utter);
+      const spoken = cleanTTS(text, lang);
+      if (!spoken) {
+        if (onDone) onDone();
+        return;
+      }
+
+      const synth = window.speechSynthesis;
+      let finished = false;
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        clearTimeout(guard);
+        if (onDone) onDone();
+      };
+
+      const guard = setTimeout(finish, 4500);
+
+      const runUtterance = () => {
+        const utter = new SpeechSynthesisUtterance(spoken);
+        utter.lang = lang;
+        utter.rate = rate;
+
+        const voices = (synth.getVoices && synth.getVoices().length ? synth.getVoices() : cachedVoices) || [];
+        const prefix = lang.slice(0, 2).toLowerCase();
+        const voice =
+          voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(prefix) && v.localService) ||
+          voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(prefix)) ||
+          null;
+        if (voice) utter.voice = voice;
+
+        utter.onend = finish;
+        utter.onerror = finish;
+
+        try {
+          if (synth.paused) synth.resume();
+          synth.speak(utter);
+        } catch {
+          finish();
+        }
+      };
+
+      try {
+        synth.cancel();
+      } catch {}
+
+      setTimeout(runUtterance, 120);
     }
 
     function speakEN(text, onDone) {
