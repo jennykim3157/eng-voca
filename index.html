@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>영어 보카 마스터</title>
+  <style>
+    :root {
+      --bg-body: #f5f6fa;
+      --bg-container: #ffffff;
+      --text-main: #2c3e50;
+      --text-sub: #7f8c8d;
+      --text-green: #27ae60;
+      --border: #dddddd;
+      --bg-box: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-highlight: #ebf8ff;
+      --bg-pos: #e2e8f0;
+      --text-pos: #4a5568;
+      --autoplay-bg: #e8f4fd;
+      --autoplay-border: #b3d7ff;
+    }
+
+    body.dark {
+      --bg-body: #121212;
+      --bg-container: #1e1e1e;
+      --text-main: #e0e0e0;
+      --text-sub: #a0a0a0;
+      --text-green: #2ecc71;
+      --border: #333333;
+      --bg-box: #262626;
+      --bg-card: #252525;
+      --bg-highlight: #2d3748;
+      --bg-pos: #4a5568;
+      --text-pos: #e2e8f0;
+      --autoplay-bg: #1a2634;
+      --autoplay-border: #2b4365;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 640px;
+      background-color: var(--bg-container);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    button {
+      cursor: pointer;
+      font-family: inherit;
+      border: none;
+    }
+
+    .small-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 5px 10px;
+      border-radius: 16px;
+      font-size: 11px;
+    }
+
+    .main-title {
+      font-size: 22px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .sub-title {
+      font-size: 18px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .box {
+      background-color: var(--bg-box);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      background-color: var(--bg-container);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 7px;
+      padding: 9px 10px;
+      font-size: 13px;
+      margin-bottom: 8px;
+      font-family: inherit;
+    }
+
+    textarea.paste-box {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .primary-btn {
+      width: 100%;
+      background-color: #4a90e2;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px;
+      border-radius: 8px;
+      margin: 4px 0;
+    }
+
+    .secondary-toggle-btn {
+      width: 100%;
+      background-color: #3182ce;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 11px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tab-row {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 8px 6px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      background-color: rgba(150, 150, 150, 0.15);
+      color: var(--text-main);
+    }
+
+    .tab-btn.active {
+      background-color: #3182ce;
+      color: #ffffff;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .row-flex {
+      display: flex;
+      gap: 8px;
+    }
+
+    .row-flex > * {
+      flex: 1;
+    }
+
+    .manage-row {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 7px;
+    }
+
+    .manage-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .card-sub {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 3px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .edit-mini-btn {
+      background-color: #3182ce;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 6px;
+    }
+
+    .save-mini-btn {
+      background-color: #27ae60;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 6px;
+    }
+
+    .delete-mini-btn {
+      background-color: #e74c3c;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 6px;
+    }
+
+    .card-item {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px;
+      margin-bottom: 8px;
+      width: 100%;
+      text-align: left;
+    }
+
+    .card-item.selected {
+      background-color: var(--bg-highlight);
+      border-color: #4a90e2;
+    }
+
+    .card-item.review-card {
+      border-left: 4px solid #e74c3c;
+    }
+
+    .review-item-row {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .notice-box {
+      background-color: var(--autoplay-bg);
+      border: 1px solid var(--autoplay-border);
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chip-btn {
+      flex-shrink: 0;
+      border: none;
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: #e2e8f0;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: #2ecc71;
+      transition: width 0.25s ease;
+    }
+
+    .flash-card {
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin: 14px 0;
+      text-align: center;
+    }
+
+    .word-big {
+      font-size: 36px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pos-badge {
+      display: inline-block;
+      background-color: var(--bg-pos);
+      color: var(--text-pos);
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .meaning-big {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--text-green);
+    }
+
+    .half-btn {
+      flex: 1;
+      padding: 12px;
+      border-radius: 8px;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .quiz-card {
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin: 12px 0;
+      text-align: center;
+    }
+
+    .quiz-question {
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .option-btn {
+      width: 100%;
+      border: 1px solid var(--border);
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border-radius: 8px;
+      padding: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    .option-btn.selected {
+      background-color: var(--bg-highlight);
+      border-color: #4a90e2;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="container"></div>
+
+  <script>
+    const STORAGE_KEY = 'eng_voca_solo_v1';
+    const REVIEW_NOTE_KEY = '리뷰 노트';
+
+    const defaultSets = {
+      'Day 01': [
+        {
+          id: 'd1-1',
+          word: 'satisfy',
+          phonetic: '/ˈsætɪsfaɪ/',
+          pos: 'v.',
+          meaning: '만족시키다, 충족시키다',
+          example: 'satisfy the customer’s needs',
+          exampleTr: '고객의 요구를 충족시키다',
+        },
+        {
+          id: 'd1-2',
+          word: 'contribute',
+          phonetic: '/kənˈtrɪbjuːt/',
+          pos: 'v.',
+          meaning: '기여하다, 공헌하다',
+          example: 'contribute to the project',
+          exampleTr: '프로젝트에 기여하다',
+        },
+        {
+          id: 'd1-3',
+          word: 'profound',
+          phonetic: '/prəˈfaʊnd/',
+          pos: 'adj.',
+          meaning: '깊은, 심오한',
+          example: 'a profound impact',
+          exampleTr: '깊은 영향',
+        },
+        {
+          id: 'd1-4',
+          word: 'cooperate',
+          phonetic: '/koʊˈɑːpəreɪt/',
+          pos: 'v.',
+          meaning: '협력하다, 협조하다',
+          example: 'cooperate with each other',
+          exampleTr: '서로 협력하다',
+        },
+        {
+          id: 'd1-5',
+          word: 'hesitate',
+          phonetic: '/ˈhezɪteɪt/',
+          pos: 'v.',
+          meaning: '망설이다, 주저하다',
+          example: 'Do not hesitate to ask.',
+          exampleTr: '묻는 것을 망설이지 마세요.',
+        },
+      ],
+    };
+
+    function escapeHtml(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function splitCSVLine(line) {
+      if (line.includes('\t') && !line.includes(',')) {
+        return line.split('\t').map((s) => s.trim());
+      }
+      const result = [];
+      let current = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            current += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === ',' && !inQuotes) {
+          result.push(current.trim());
+          current = '';
+        } else {
+          current += ch;
+        }
+      }
+      result.push(current.trim());
+      return result;
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { sets: defaultSets, reviewWords: [], sheetUrl: '' };
+        const parsed = JSON.parse(raw);
+        return {
+          sets: parsed.sets && Object.keys(parsed.sets).length > 0 ? parsed.sets : defaultSets,
+          reviewWords: Array.isArray(parsed.reviewWords) ? parsed.reviewWords : [],
+          sheetUrl: parsed.sheetUrl || '',
+        };
+      } catch {
+        return { sets: defaultSets, reviewWords: [], sheetUrl: '' };
+      }
+    }
+
+    const initialData = loadData();
+
+    const state = {
+      isDark: false,
+      sets: initialData.sets,
+      reviewWords: initialData.reviewWords,
+      sheetUrl: initialData.sheetUrl,
+      view: 'menu', // 'menu' | 'study' | 'quiz' | 'sets'
+      selectedSet: Object.keys(initialData.sets)[0] || 'Day 01',
+      showAddPanel: false,
+      addTab: 'sheet', // 'sheet' | 'single' | 'paste'
+      isSyncing: false,
+      singleSet: Object.keys(initialData.sets)[0] || 'Day 01',
+      singleWord: '',
+      singlePhonetic: '',
+      singlePos: '',
+      singleMeaning: '',
+      singleExample: '',
+      singleExampleTr: '',
+      pasteSet: '내 단어장',
+      pasteText: '',
+      editingSetName: null,
+      editSetNameInput: '',
+      studyQueue: [],
+      masteredIdsInSession: [],
+      sessionTotalCount: 0,
+      showingAnswer: false,
+      isAutoplayActive: false,
+      quizList: [],
+      quizIndex: 0,
+      quizMode: 'multi-word',
+      quizOptions: [],
+      selectedOption: null,
+      quizInput: '',
+      quizState: 'playing',
+      feedback: null,
+      quizScore: { correct: 0, total: 0 },
+      sessionWrongWords: [],
+    };
+
+    let autoplayTimer = null;
+
+    function saveData() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            sets: state.sets,
+            reviewWords: state.reviewWords,
+            sheetUrl: state.sheetUrl,
+          })
+        );
+      } catch (e) {
+        console.error('저장 실패:', e);
+      }
+    }
+
+    function stopAutoplay() {
+      state.isAutoplayActive = false;
+      if (autoplayTimer) {
+        clearTimeout(autoplayTimer);
+        autoplayTimer = null;
+      }
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function speakText(text, lang = 'en-US', rate = 0.9, onDone) {
+      if (!('speechSynthesis' in window)) {
+        if (onDone) onDone();
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = lang;
+      utter.rate = rate;
+      utter.onend = () => onDone && onDone();
+      utter.onerror = () => onDone && onDone();
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakEN(text, onDone) {
+      speakText(text, 'en-US', 0.9, onDone);
+    }
+
+    function speakKO(text, onDone) {
+      speakText(text, 'ko-KR', 0.95, onDone);
+    }
+
+    function getWordsForSet(setName) {
+      if (setName === REVIEW_NOTE_KEY) return state.reviewWords || [];
+      return state.sets[setName] || [];
+    }
+
+    function normalizeSheetUrl(rawUrl) {
+      const trimmed = rawUrl.trim();
+      if (trimmed.includes('output=csv')) return trimmed;
+      const match = trimmed.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+      if (match && match[1] && !trimmed.includes('/d/e/')) {
+        const gidMatch = trimmed.match(/gid=([0-9]+)/);
+        const gidParam = gidMatch ? `&gid=${gidMatch[1]}` : '';
+        return `https://docs.google.com/spreadsheets/d/${match[1]}/export?format=csv${gidParam}`;
+      }
+      return trimmed;
+    }
+
+    async function handleSyncGoogleSheet() {
+      if (!state.sheetUrl.trim()) {
+        alert('구글 시트 웹 게시(.csv) 주소를 입력해 주세요.');
+        return;
+      }
+      state.isSyncing = true;
+      render();
+      try {
+        const fetchUrl = normalizeSheetUrl(state.sheetUrl);
+        const cacheBustUrl = fetchUrl + (fetchUrl.includes('?') ? '&' : '?') + `_t=${Date.now()}`;
+        const res = await fetch(cacheBustUrl);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        const csvText = await res.text();
+        if (csvText.trim().startsWith('<!DOCTYPE html') || csvText.trim().startsWith('<html')) {
+          alert('구글 시트에서 [파일 -> 공유 -> 웹에 게시 -> .csv] 주소를 확인해 주세요.');
+          return;
+        }
+
+        const lines = csvText.split(/\r?\n/);
+        const imported = {};
+        let count = 0;
+
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i].trim();
+          if (!line) continue;
+          const cols = splitCSVLine(line);
+          if (cols.length < 3) continue;
+
+          const c0 = cols[0].toLowerCase();
+          if (i === 0 && (c0.includes('세트') || c0.includes('set') || c0.includes('단어') || c0 === 'word')) {
+            continue;
+          }
+
+          let setName = 'Day 01';
+          let word = '';
+          let phonetic = '';
+          let pos = '';
+          let meaning = '';
+          let example = '';
+          let exampleTr = '';
+
+          if (cols.length >= 5) {
+            setName = cols[0] || 'Day 01';
+            word = cols[1] || '';
+            phonetic = cols[2] || '';
+            pos = cols[3] || '';
+            meaning = cols[4] || '';
+            example = cols[5] || '';
+            exampleTr = cols[6] || '';
+          } else if (cols.length === 4) {
+            setName = cols[0] || 'Day 01';
+            word = cols[1] || '';
+            phonetic = cols[2] || '';
+            meaning = cols[3] || '';
+          } else {
+            word = cols[0] || '';
+            phonetic = cols[1] || '';
+            meaning = cols[2] || '';
+          }
+
+          if (!word || !meaning) continue;
+          if (!imported[setName]) imported[setName] = [];
+          imported[setName].push({
+            id: `${setName}-${word}-${i}`,
+            word,
+            phonetic,
+            pos,
+            meaning,
+            example,
+            exampleTr,
+          });
+          count++;
+        }
+
+        if (count === 0) {
+          alert('불러올 수 있는 단어가 없습니다.');
+          return;
+        }
+
+        state.sets = { ...state.sets, ...imported };
+        state.sheetUrl = state.sheetUrl.trim();
+        const firstKey = Object.keys(imported)[0];
+        if (firstKey) state.selectedSet = firstKey;
+        saveData();
+        alert(`총 ${count}개의 단어를 불러왔습니다!`);
+      } catch {
+        alert('인터넷 연결 또는 구글 시트 주소를 다시 확인해 주세요.');
+      } finally {
+        state.isSyncing = false;
+        render();
+      }
+    }
+
+    function handleAddSingleWord() {
+      const target = state.singleSet.trim() || 'Day 01';
+      const w = state.singleWord.trim();
+      const m = state.singleMeaning.trim();
+      if (!w || !m) {
+        alert('영어 단어와 한국어 뜻을 입력해 주세요.');
+        return;
+      }
+
+      const list = [...(state.sets[target] || [])];
+      const newItem = {
+        id: `${target}-${w}-${Date.now()}`,
+        word: w,
+        phonetic: state.singlePhonetic.trim(),
+        pos: state.singlePos.trim(),
+        meaning: m,
+        example: state.singleExample.trim(),
+        exampleTr: state.singleExampleTr.trim(),
+      };
+
+      const idx = list.findIndex((x) => x.word.toLowerCase() === w.toLowerCase());
+      if (idx >= 0) list[idx] = { ...newItem, id: list[idx].id };
+      else list.push(newItem);
+
+      state.sets = { ...state.sets, [target]: list };
+      state.selectedSet = target;
+      state.singleWord = '';
+      state.singlePhonetic = '';
+      state.singlePos = '';
+      state.singleMeaning = '';
+      state.singleExample = '';
+      state.singleExampleTr = '';
+      saveData();
+      render();
+      alert(`[${target}] 세트에 "${w}" 단어가 추가되었습니다.`);
+    }
+
+    function parsePasteLine(line, index) {
+      let parts = [];
+      if (line.includes('\t')) parts = line.split('\t').map((s) => s.trim());
+      else if (line.includes('|')) parts = line.split('|').map((s) => s.trim());
+      else if (line.includes(',')) parts = splitCSVLine(line);
+      else if (line.includes('/')) parts = line.split('/').map((s) => s.trim());
+      else if (line.includes(' - ')) parts = line.split(' - ').map((s) => s.trim());
+      else {
+        const m = line.match(/^([A-Za-z\s'-]+?)\s+([가-힣].+)$/);
+        if (m) parts = [m[1].trim(), m[2].trim()];
+      }
+
+      parts = parts.filter(Boolean);
+      if (parts.length < 2) return null;
+
+      if (parts.length === 2) {
+        return { id: `p-${index}-${Date.now()}`, word: parts[0], phonetic: '', pos: '', meaning: parts[1], example: '', exampleTr: '' };
+      }
+      if (parts.length === 3) {
+        return { id: `p-${index}-${Date.now()}`, word: parts[0], phonetic: parts[1], pos: '', meaning: parts[2], example: '', exampleTr: '' };
+      }
+      return {
+        id: `p-${index}-${Date.now()}`,
+        word: parts[0],
+        phonetic: parts[1] || '',
+        pos: parts[2] || '',
+        meaning: parts[3] || '',
+        example: parts[4] || '',
+        exampleTr: parts[5] || '',
+      };
+    }
+
+    function handleBulkPaste() {
+      const target = state.pasteSet.trim();
+      if (!target || !state.pasteText.trim()) {
+        alert('세트 이름과 붙여넣을 단어 목록을 입력해 주세요.');
+        return;
+      }
+
+      const lines = state.pasteText.split(/\r?\n/);
+      const parsed = [];
+      lines.forEach((line, i) => {
+        const item = parsePasteLine(line.trim(), i);
+        if (item && item.word && item.meaning) parsed.push(item);
+      });
+
+      if (parsed.length === 0) {
+        alert('한 줄에 하나씩 "단어, 발음기호, 뜻" 또는 "단어 - 뜻" 형태로 적어주세요.');
+        return;
+      }
+
+      const currentList = [...(state.sets[target] || [])];
+      parsed.forEach((item) => {
+        const idx = currentList.findIndex((x) => x.word.toLowerCase() === item.word.toLowerCase());
+        if (idx >= 0) currentList[idx] = { ...item, id: currentList[idx].id };
+        else currentList.push(item);
+      });
+
+      state.sets = { ...state.sets, [target]: currentList };
+      state.selectedSet = target;
+      state.pasteText = '';
+      saveData();
+      render();
+      alert(`[${target}] 세트에 ${parsed.length}개 단어를 추가했습니다.`);
+    }
+
+    function handleSaveRenameSet() {
+      if (!state.editingSetName) return;
+      const oldKey = state.editingSetName;
+      const newKey = state.editSetNameInput.trim();
+      if (!newKey) {
+        alert('새 세트 이름을 입력해 주세요.');
+        return;
+      }
+      if (newKey !== oldKey && state.sets[newKey]) {
+        alert('이미 같은 이름의 세트가 있습니다.');
+        return;
+      }
+
+      const nextSets = {};
+      Object.keys(state.sets).forEach((k) => {
+        nextSets[k === oldKey ? newKey : k] = state.sets[k];
+      });
+
+      state.sets = nextSets;
+      if (state.selectedSet === oldKey) state.selectedSet = newKey;
+      if (state.singleSet === oldKey) state.singleSet = newKey;
+      state.editingSetName = null;
+      saveData();
+      render();
+    }
+
+    function handleDeleteSet(setKey) {
+      if (Object.keys(state.sets).length <= 1) {
+        alert('최소 1개 이상의 단어 세트는 남겨두어야 합니다.');
+        return;
+      }
+      if (!confirm(`"${setKey}" 세트를 삭제하시겠습니까?`)) return;
+
+      const nextSets = { ...state.sets };
+      delete nextSets[setKey];
+      state.sets = nextSets;
+
+      if (state.editingSetName === setKey) state.editingSetName = null;
+      const remaining = Object.keys(nextSets);
+      if (state.selectedSet === setKey && remaining.length > 0) state.selectedSet = remaining[0];
+      if (state.singleSet === setKey && remaining.length > 0) state.singleSet = remaining[0];
+      saveData();
+      render();
+    }
+
+    function runAutoplay(queue) {
+      if (!state.isAutoplayActive || queue.length === 0) {
+        stopAutoplay();
+        render();
+        return;
+      }
+      const current = queue[0];
+      state.showingAnswer = false;
+      render();
+
+      speakEN(current.word, () => {
+        if (!state.isAutoplayActive) return;
+        autoplayTimer = setTimeout(() => {
+          if (!state.isAutoplayActive) return;
+          state.showingAnswer = true;
+          render();
+          speakKO(current.meaning, () => {
+            if (!state.isAutoplayActive) return;
+            autoplayTimer = setTimeout(() => {
+              if (!state.isAutoplayActive) return;
+              const rotated = [...queue.slice(1), current];
+              state.studyQueue = rotated;
+              runAutoplay(rotated);
+            }, 1800);
+          });
+        }, 1000);
+      });
+    }
+
+    function startStudy() {
+      const words = getWordsForSet(state.selectedSet);
+      if (words.length === 0) {
+        alert('선택한 세트에 단어가 없습니다.');
+        return;
+      }
+      stopAutoplay();
+      state.studyQueue = [...words];
+      state.masteredIdsInSession = [];
+      state.sessionTotalCount = words.length;
+      state.showingAnswer = false;
+      state.view = 'study';
+      render();
+      speakEN(words[0].word);
+    }
+
+    function handleAnkiDecision(learned) {
+      stopAutoplay();
+      if (state.studyQueue.length === 0) return;
+
+      const current = state.studyQueue[0];
+      const rest = state.studyQueue.slice(1);
+
+      if (learned) {
+        const nextMastered = [...state.masteredIdsInSession, current.id];
+        state.masteredIdsInSession = nextMastered;
+
+        if (state.selectedSet === REVIEW_NOTE_KEY) {
+          state.reviewWords = state.reviewWords.filter((w) => w.id !== current.id);
+          saveData();
+        }
+
+        if (rest.length === 0) {
+          state.studyQueue = [];
+          state.view = 'menu';
+          render();
+          alert(`🎉 [${state.selectedSet}]의 모든 단어(${state.sessionTotalCount}개)를 외움으로 완료했습니다!`);
+          return;
+        }
+
+        state.studyQueue = rest;
+        state.showingAnswer = false;
+        render();
+        speakEN(rest[0].word);
+      } else {
+        state.studyQueue = [...rest, current];
+        state.showingAnswer = false;
+        render();
+        speakEN(state.studyQueue[0].word);
+      }
+    }
+
+    function startQuiz(mode) {
+      const words = getWordsForSet(state.selectedSet);
+      if (words.length === 0) {
+        alert('선택한 세트에 단어가 없습니다.');
+        return;
+      }
+      stopAutoplay();
+      const shuffled = [...words].sort(() => Math.random() - 0.5);
+      state.quizMode = mode;
+      state.quizList = shuffled;
+      state.quizScore = { correct: 0, total: 0 };
+      state.sessionWrongWords = [];
+      state.view = 'quiz';
+      prepareQuizItem(shuffled, mode, 0);
+    }
+
+    function prepareQuizItem(list, mode, idx) {
+      state.quizIndex = idx;
+      state.quizState = 'playing';
+      state.feedback = null;
+      state.selectedOption = null;
+      state.quizInput = '';
+
+      const item = list[idx];
+      if (mode === 'multi-word') {
+        const fmt = (w) => (w.pos ? `[${w.pos}] ${w.meaning}` : w.meaning);
+        const correctStr = fmt(item);
+        const opts = [correctStr];
+        const pool = list.length >= 3 ? list : Object.values(state.sets).flat();
+
+        let guard = 0;
+        while (opts.length < 3 && opts.length < pool.length && guard < 50) {
+          guard++;
+          const rand = pool[Math.floor(Math.random() * pool.length)];
+          const s = fmt(rand);
+          if (!opts.includes(s)) opts.push(s);
+        }
+        opts.sort(() => Math.random() - 0.5);
+        state.quizOptions = opts;
+        render();
+        speakEN(item.word);
+      } else {
+        render();
+      }
+    }
+
+    function recordQuizAnswer(isCorrect, answerLabel) {
+      const item = state.quizList[state.quizIndex];
+      state.quizState = 'feedback';
+      state.quizScore = {
+        correct: state.quizScore.correct + (isCorrect ? 1 : 0),
+        total: state.quizScore.total + 1,
+      };
+
+      if (isCorrect) {
+        state.feedback = { isCorrect: true, text: '⭕ 정답입니다!' };
+      } else {
+        state.feedback = { isCorrect: false, text: `❌ 오답! (${answerLabel})` };
+        if (!state.sessionWrongWords.includes(item.word)) {
+          state.sessionWrongWords.push(item.word);
+        }
+        const exists = state.reviewWords.some((w) => w.word.toLowerCase() === item.word.toLowerCase());
+        if (!exists) {
+          state.reviewWords = [...state.reviewWords, item];
+          saveData();
+        }
+      }
+      render();
+      speakEN(item.word);
+    }
+
+    function handleNextQuiz() {
+      const nextIdx = state.quizIndex + 1;
+      if (nextIdx >= state.quizList.length) {
+        state.view = 'menu';
+        render();
+        alert(`🏆 시험 종료! 점수: ${state.quizScore.correct} / ${state.quizScore.total}\n틀린 단어는 리뷰 노트에 저장되었습니다.`);
+        return;
+      }
+      prepareQuizItem(state.quizList, state.quizMode, nextIdx);
+    }
+
+    function render() {
+      document.body.classList.toggle('dark', state.isDark);
+      const setKeys = Object.keys(state.sets);
+      if (state.selectedSet !== REVIEW_NOTE_KEY && setKeys.length > 0 && !state.sets[state.selectedSet]) {
+        state.selectedSet = setKeys[0];
+      }
+
+      let html = `
+        <div class="top-row">
+          <div class="badge-label">📘 영어 보카 마스터 · 기기 저장</div>
+          <div class="top-actions">
+            ${
+              state.view !== 'sets'
+                ? `<button class="small-btn" onclick="window.__app.openSets()">세트 관리</button>`
+                : `<button class="small-btn" onclick="window.__app.goHome()">메뉴</button>`
+            }
+            <button class="small-btn" onclick="window.__app.toggleTheme()">${state.isDark ? '☀️' : '🌙'}</button>
+          </div>
+        </div>
+      `;
+
+      if (state.view === 'menu') {
+        html += `
+          <div class="main-title">📘 영어 보카 마스터</div>
+          <button class="secondary-toggle-btn" onclick="window.__app.toggleAddPanel()">${
+            state.showAddPanel ? '🔼 단어 추가 창 닫기' : '➕ 단어 추가 · 시트 동기화'
+          }</button>
+        `;
+
+        if (state.showAddPanel) {
+          html += `
+            <div class="box">
+              <div class="tab-row">
+                <button class="tab-btn ${state.addTab === 'sheet' ? 'active' : ''}" onclick="window.__app.setAddTab('sheet')">시트동기화</button>
+                <button class="tab-btn ${state.addTab === 'single' ? 'active' : ''}" onclick="window.__app.setAddTab('single')">직접추가</button>
+                <button class="tab-btn ${state.addTab === 'paste' ? 'active' : ''}" onclick="window.__app.setAddTab('paste')">복붙추가</button>
+              </div>
+          `;
+
+          if (state.addTab === 'sheet') {
+            html += `
+              <input id="sheetUrlInput" type="text" placeholder="구글 시트 CSV 링크" value="${escapeHtml(state.sheetUrl)}" />
+              <button class="primary-btn" style="background:#27ae60;" onclick="window.__app.syncSheet()" ${
+                state.isSyncing ? 'disabled' : ''
+              }>${state.isSyncing ? '동기화 중...' : '🔄 시트 동기화'}</button>
+            `;
+          } else if (state.addTab === 'single') {
+            html += `
+              <input id="singleSet" type="text" placeholder="세트명 (예: Day 01)" value="${escapeHtml(state.singleSet)}" />
+              <div class="row-flex">
+                <input id="singleWord" type="text" placeholder="*영어 단어" value="${escapeHtml(state.singleWord)}" />
+                <input id="singlePhonetic" type="text" placeholder="발음기호" value="${escapeHtml(state.singlePhonetic)}" />
+              </div>
+              <div class="row-flex">
+                <input id="singlePos" type="text" placeholder="품사" value="${escapeHtml(state.singlePos)}" />
+                <input id="singleMeaning" type="text" placeholder="*한국어 뜻" value="${escapeHtml(state.singleMeaning)}" />
+              </div>
+              <input id="singleExample" type="text" placeholder="영어 예문 (선택)" value="${escapeHtml(state.singleExample)}" />
+              <input id="singleExampleTr" type="text" placeholder="예문 해석 (선택)" value="${escapeHtml(state.singleExampleTr)}" />
+              <button class="primary-btn" onclick="window.__app.addSingleWord()">단어 저장</button>
+            `;
+          } else {
+            html += `
+              <input id="pasteSet" type="text" placeholder="세트명 (예: 내 단어장)" value="${escapeHtml(state.pasteSet)}" />
+              <textarea id="pasteText" class="paste-box" placeholder="한 줄에 하나씩 붙여넣기:\nsatisfy, /ˈsætɪsfaɪ/, v., 만족시키다\nhesitate - 망설이다">${escapeHtml(state.pasteText)}</textarea>
+              <button class="primary-btn" style="background:#8e44ad;" onclick="window.__app.bulkPaste()">한 번에 추가</button>
+            `;
+          }
+          html += `</div>`;
+        }
+
+        html += `<div class="section-title">📂 학습 세트 선택</div><div style="margin-bottom:14px;">`;
+        setKeys.forEach((key) => {
+          const count = (state.sets[key] || []).length;
+          const isSelected = state.selectedSet === key;
+          html += `
+            <button class="card-item ${isSelected ? 'selected' : ''}" onclick="window.__app.selectSet('${escapeHtml(key)}')">
+              <div class="manage-top">
+                <span class="card-title">${escapeHtml(key)}</span>
+                <span style="font-size:12px;font-weight:700;color:#4a90e2;">${isSelected ? '✓ 선택됨' : ''}</span>
+              </div>
+              <div class="card-sub">단어 ${count}개</div>
+            </button>
+          `;
+        });
+
+        html += `
+          <button class="card-item review-card ${
+            state.selectedSet === REVIEW_NOTE_KEY ? 'selected' : ''
+          }" onclick="window.__app.selectSet('${REVIEW_NOTE_KEY}')">
+            <div class="manage-top">
+              <span class="card-title">📝 ${REVIEW_NOTE_KEY} (시험 오답)</span>
+              ${
+                state.selectedSet === REVIEW_NOTE_KEY
+                  ? `<span style="font-size:12px;font-weight:700;color:#e74c3c;">✓ 선택됨</span>`
+                  : ''
+              }
+            </div>
+            <div class="card-sub">시험에서 틀린 단어 ${state.reviewWords.length}개</div>
+          </button>
+        </div>`;
+
+        if (state.selectedSet === REVIEW_NOTE_KEY && state.reviewWords.length > 0) {
+          html += `<div class="box">`;
+          state.reviewWords.forEach((w) => {
+            html += `
+              <div class="review-item-row">
+                <div>
+                  <div class="card-title">${escapeHtml(w.word)} <span style="font-weight:400;font-size:12px;color:var(--text-sub);">${escapeHtml(w.meaning)}</span></div>
+                </div>
+                <button class="delete-mini-btn" onclick="window.__app.removeReviewWord('${escapeHtml(w.id)}')">삭제</button>
+              </div>
+            `;
+          });
+          html += `</div>`;
+        }
+
+        html += `
+          <button class="primary-btn" onclick="window.__app.startStudy()">📖 [${escapeHtml(state.selectedSet)}] 단어 공부 (전부 외울 때까지 반복)</button>
+          <button class="primary-btn" style="background:#2b6cb0;" onclick="window.__app.startQuiz('multi-word')">📝 객관식 시험 (단어 ➔ 뜻)</button>
+          <button class="primary-btn" style="background:#2c7a7b;" onclick="window.__app.startQuiz('input-word')">✍️ 주관식 시험 ([품사] 뜻)</button>
+        `;
+      } else if (state.view === 'sets') {
+        html += `<div class="main-title">🗂️ 단어 세트 관리</div><div class="box">`;
+        setKeys.forEach((setKey) => {
+          const wordCount = (state.sets[setKey] || []).length;
+          const editing = state.editingSetName === setKey;
+          if (!editing) {
+            html += `
+              <div class="manage-row">
+                <div class="manage-top">
+                  <div>
+                    <div class="card-title">${escapeHtml(setKey)}</div>
+                    <div class="card-sub">단어 ${wordCount}개</div>
+                  </div>
+                  <div class="btn-group">
+                    <button class="edit-mini-btn" onclick="window.__app.startRenameSet('${escapeHtml(setKey)}')">수정</button>
+                    <button class="delete-mini-btn" onclick="window.__app.deleteSet('${escapeHtml(setKey)}')">삭제</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          } else {
+            html += `
+              <div class="manage-row">
+                <div class="card-sub" style="margin-bottom:6px;">세트 이름 수정 (${escapeHtml(setKey)})</div>
+                <input id="editSetNameInput" type="text" value="${escapeHtml(state.editSetNameInput)}" />
+                <div class="btn-group" style="justify-content:flex-end;">
+                  <button class="small-btn" onclick="window.__app.cancelRenameSet()">취소</button>
+                  <button class="save-mini-btn" onclick="window.__app.saveRenameSet()">저장</button>
+                </div>
+              </div>
+            `;
+          }
+        });
+        html += `</div><button class="primary-btn" style="background:#95a5a6;" onclick="window.__app.goHome()">🏠 홈으로</button>`;
+      } else if (state.view === 'study' && state.studyQueue[0]) {
+        const card = state.studyQueue[0];
+        const pct =
+          state.sessionTotalCount > 0
+            ? Math.round((state.masteredIdsInSession.length / state.sessionTotalCount) * 100)
+            : 0;
+
+        html += `
+          <div class="sub-title">[${escapeHtml(state.selectedSet)}] 반복 공부 중</div>
+          <div class="notice-box">
+            <span style="font-size:12px;">남은 대기열: ${state.studyQueue.length}개</span>
+            <button class="chip-btn" style="background:${state.isAutoplayActive ? '#e53e3e' : '#3182ce'};" onclick="window.__app.toggleAutoplay()">${
+          state.isAutoplayActive ? '⏸️ 자동읽기 정지' : '▶️ 자동읽기'
+        }</button>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
+          <div class="card-sub" style="text-align:center;margin-top:5px;">완료율: ${pct}% (${state.masteredIdsInSession.length} / ${state.sessionTotalCount})</div>
+
+          <div class="flash-card">
+            <div class="word-big" onclick="window.__app.speakEN('${escapeHtml(card.word)}')">${escapeHtml(card.word)} 🔊</div>
+            ${card.phonetic ? `<div class="card-sub" style="font-size:17px;margin-top:4px;">${escapeHtml(card.phonetic)}</div>` : ''}
+            ${
+              state.showingAnswer
+                ? `
+                  <div style="margin-top:12px;">
+                    ${card.pos ? `<div class="pos-badge">${escapeHtml(card.pos)}</div>` : ''}
+                    <div class="meaning-big">${escapeHtml(card.meaning)}</div>
+                    ${
+                      card.example
+                        ? `
+                          <div style="margin-top:12px;cursor:pointer;" onclick="window.__app.speakEN('${escapeHtml(card.example)}')">
+                            <div class="card-sub" style="font-style:italic;font-size:14px;">"${escapeHtml(card.example)}" 🔊</div>
+                            ${card.exampleTr ? `<div class="card-sub" style="font-size:13px;">${escapeHtml(card.exampleTr)}</div>` : ''}
+                          </div>
+                        `
+                        : ''
+                    }
+                  </div>
+                `
+                : ''
+            }
+          </div>
+
+          ${
+            !state.showingAnswer
+              ? `<button class="primary-btn" onclick="window.__app.showAnswer()">정답 보기</button>`
+              : `
+                <div class="row-flex">
+                  <button class="half-btn" style="background:#e74c3c;" onclick="window.__app.decideAnki(false)">❌ 못외움</button>
+                  <button class="half-btn" style="background:#2ecc71;" onclick="window.__app.decideAnki(true)">✔️ 외움</button>
+                </div>
+              `
+          }
+          <button class="primary-btn" style="background:#95a5a6;margin-top:12px;" onclick="window.__app.goHome()">🏠 홈으로</button>
+        `;
+      } else if (state.view === 'quiz' && state.quizList[state.quizIndex]) {
+        const item = state.quizList[state.quizIndex];
+        const subjQuestion = `${item.pos ? `[${item.pos}] ` : ''}${item.meaning}`;
+
+        html += `
+          <div class="sub-title">[${escapeHtml(state.selectedSet)}] ${
+          state.quizMode === 'multi-word' ? '객관식 시험' : '주관식 시험'
+        }</div>
+          <div class="card-sub" style="text-align:center;">문제 ${state.quizIndex + 1} / ${state.quizList.length} · 점수 ${
+          state.quizScore.correct
+        } / ${state.quizScore.total}</div>
+
+          <div class="quiz-card">
+            <div class="quiz-question" style="${
+              state.quizMode === 'multi-word' ? 'cursor:pointer;' : ''
+            }" ${
+          state.quizMode === 'multi-word' ? `onclick="window.__app.speakEN('${escapeHtml(item.word)}')"` : ''
+        }>${
+          state.quizMode === 'multi-word'
+            ? `${escapeHtml(item.word)}${item.phonetic ? ` (${escapeHtml(item.phonetic)})` : ''} 🔊`
+            : escapeHtml(subjQuestion)
+        }</div>
+            ${
+              state.feedback
+                ? `<div style="margin-top:10px;font-size:16px;font-weight:700;color:${
+                    state.feedback.isCorrect ? '#2ecc71' : '#e74c3c'
+                  };">${escapeHtml(state.feedback.text)}</div>`
+                : ''
+            }
+          </div>
+        `;
+
+        if (state.quizMode === 'multi-word') {
+          state.quizOptions.forEach((opt, idx) => {
+            html += `
+              <button class="option-btn ${state.selectedOption === idx ? 'selected' : ''}" onclick="window.__app.selectOption(${idx})">
+                <span>${escapeHtml(opt)}</span>
+                <span style="color:#4a90e2;font-weight:700;">${idx + 1}</span>
+              </button>
+            `;
+          });
+        } else {
+          html += `
+            <input id="quizInput" type="text" style="text-align:center;" placeholder="단어를 입력하세요" value="${escapeHtml(
+              state.quizInput
+            )}" ${state.quizState === 'playing' ? '' : 'disabled'} />
+            ${
+              state.quizState === 'playing'
+                ? `<button class="primary-btn" style="background:#2ecc71;" onclick="window.__app.submitInput()">정답 제출</button>`
+                : ''
+            }
+          `;
+        }
+
+        if (state.quizState === 'feedback') {
+          html += `<button class="primary-btn" style="background:#3182ce;margin-top:10px;" onclick="window.__app.nextQuiz()">다음 문제로 ➔</button>`;
+        }
+        html += `<button class="primary-btn" style="background:#95a5a6;margin-top:12px;" onclick="window.__app.goHome()">🏠 홈으로</button>`;
+      }
+
+      document.getElementById('app').innerHTML = html;
+      bindInputs();
+    }
+
+    function bindInputs() {
+      const bind = (id, fn) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('input', (e) => fn(e.target.value));
+        if (el.tagName === 'INPUT' && id === 'quizInput') {
+          el.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && state.quizState === 'playing') {
+              state.quizInput = e.target.value;
+              window.__app.submitInput();
+            }
+          });
+        }
+      };
+
+      bind('sheetUrlInput', (v) => (state.sheetUrl = v));
+      bind('singleSet', (v) => (state.singleSet = v));
+      bind('singleWord', (v) => (state.singleWord = v));
+      bind('singlePhonetic', (v) => (state.singlePhonetic = v));
+      bind('singlePos', (v) => (state.singlePos = v));
+      bind('singleMeaning', (v) => (state.singleMeaning = v));
+      bind('singleExample', (v) => (state.singleExample = v));
+      bind('singleExampleTr', (v) => (state.singleExampleTr = v));
+      bind('pasteSet', (v) => (state.pasteSet = v));
+      bind('pasteText', (v) => (state.pasteText = v));
+      bind('editSetNameInput', (v) => (state.editSetNameInput = v));
+      bind('quizInput', (v) => (state.quizInput = v));
+    }
+
+    window.__app = {
+      toggleTheme: () => {
+        state.isDark = !state.isDark;
+        render();
+      },
+      openSets: () => {
+        stopAutoplay();
+        state.editingSetName = null;
+        state.view = 'sets';
+        render();
+      },
+      toggleAddPanel: () => {
+        state.singleSet = state.selectedSet === REVIEW_NOTE_KEY ? 'Day 01' : state.selectedSet;
+        state.showAddPanel = !state.showAddPanel;
+        render();
+      },
+      setAddTab: (tab) => {
+        state.addTab = tab;
+        render();
+      },
+      syncSheet: handleSyncGoogleSheet,
+      addSingleWord: handleAddSingleWord,
+      bulkPaste: handleBulkPaste,
+      selectSet: (key) => {
+        state.selectedSet = key;
+        render();
+      },
+      removeReviewWord: (id) => {
+        state.reviewWords = state.reviewWords.filter((w) => w.id !== id);
+        saveData();
+        render();
+      },
+      startRenameSet: (key) => {
+        state.editingSetName = key;
+        state.editSetNameInput = key;
+        render();
+      },
+      cancelRenameSet: () => {
+        state.editingSetName = null;
+        render();
+      },
+      saveRenameSet: handleSaveRenameSet,
+      deleteSet: handleDeleteSet,
+      startStudy,
+      startQuiz,
+      speakEN: (txt) => speakEN(txt),
+      toggleAutoplay: () => {
+        if (state.isAutoplayActive) {
+          stopAutoplay();
+          render();
+        } else {
+          state.isAutoplayActive = true;
+          runAutoplay(state.studyQueue);
+        }
+      },
+      showAnswer: () => {
+        stopAutoplay();
+        state.showingAnswer = true;
+        render();
+      },
+      decideAnki: handleAnkiDecision,
+      selectOption: (idx) => {
+        if (state.quizState !== 'playing') return;
+        state.selectedOption = idx;
+        const item = state.quizList[state.quizIndex];
+        const correctStr = item.pos ? `[${item.pos}] ${item.meaning}` : item.meaning;
+        recordQuizAnswer(state.quizOptions[idx] === correctStr, `정답: ${correctStr}`);
+      },
+      submitInput: () => {
+        if (state.quizState !== 'playing') return;
+        const item = state.quizList[state.quizIndex];
+        const isCorrect = state.quizInput.trim().toLowerCase() === item.word.trim().toLowerCase();
+        recordQuizAnswer(isCorrect, `정답: ${item.word}`);
+      },
+      nextQuiz: handleNextQuiz,
+      goHome: () => {
+        stopAutoplay();
+        state.view = 'menu';
+        render();
+      },
+    };
+
+    render();
+  </script>
+</body>
+</html>
